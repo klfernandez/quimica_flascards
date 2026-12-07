@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Repaso de Nomenclatura Orgánica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* Diseño: columna centrada, tarjetas de borde segmentado; un solo tema claro pedido por la usuaria */
+:root{--bg:#fff;--ink:#3d3a52;--soft:#6f6b86;--line:#b9b3d6;
+--lila:#eee9fb;--lila-l:#a99be0;--menta:#e3f6ec;--menta-l:#7fc6a0;--durazno:#fdebdd;--durazno-l:#e9ac7c;
+--rosa:#fbe3ec;--rosa-l:#df93ae;--celeste:#e2f1fb;
+--titulo:'Quicksand',system-ui,sans-serif;--texto:'Nunito',system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:var(--texto);font-size:16px;line-height:1.5;text-align:center;
+padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+main{max-width:920px;margin:0 auto}
+h1,h2{font-family:var(--titulo);text-wrap:balance;margin:0}
+h1{font-size:1.75rem}h2{font-size:1.2rem}
+header p{color:var(--soft);margin:6px auto 0;max-width:56ch}
+.fila{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
+button{font:700 .95rem var(--texto);color:var(--ink);background:var(--bg);border:2px dashed var(--line);border-radius:14px;padding:9px 18px;cursor:pointer}
+button:hover:not(:disabled){background:var(--lila)}
+button:focus-visible{outline:3px solid var(--lila-l);outline-offset:2px}
+button[aria-pressed=true]{background:var(--lila);border-color:var(--lila-l)}
+button:disabled{cursor:default}
+.guia{border:2px dashed var(--line);border-radius:16px;padding:10px 16px;font-size:.9rem;margin:18px auto 0;max-width:560px}
+.grupo{--t:var(--lila);--b:var(--lila-l);margin-top:26px}
+.eteres,.aminoacidos{--t:var(--celeste);--b:#86bfe0}.aldehidos,.aminas{--t:var(--rosa);--b:var(--rosa-l)}.acidos,.heterociclos{--t:var(--lila);--b:var(--lila-l)}.nitro{--t:var(--durazno);--b:var(--durazno-l)}.radicales,.sales,.hidrazinas,.amidas{--t:var(--menta);--b:var(--menta-l)}.cetonas,.haluros,.nitrilos,.oxigenados{--t:var(--durazno);--b:var(--durazno-l)}.esteres,.hidroxilaminas,.azufre{--t:var(--celeste);--b:#86bfe0}
+.fenoles{--t:var(--menta);--b:var(--menta-l)}.anhidridos{--t:var(--durazno);--b:var(--durazno-l)}
+.grupo h2{border-bottom:2px dashed var(--b);padding-bottom:8px;margin-bottom:16px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.carta{perspective:900px;padding:0;border:0;background:none;width:100%;display:grid;min-width:0}
+.carta:hover:not(:disabled){background:none}
+.giro{display:grid;width:100%;transform-style:preserve-3d;transition:transform .5s;min-width:0}
+.carta.vuelta .giro{transform:rotateY(180deg)}
+.cara{grid-area:1/1;min-height:220px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;
+border:2px dashed var(--b);border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--bg);overflow-wrap:anywhere}
+.atras{transform:rotateY(180deg);background:var(--t)}
+.cara svg{width:100%;height:188px}
+.nota{display:block;font-size:.75rem;font-weight:600;border-top:2px dashed var(--b);padding-top:6px}
+.nom{display:block;font-size:1.1rem}
+.nom.imp{color:#c0182b;background:#fff3a8;border-radius:8px;padding:0 8px;text-transform:uppercase}
+details{border:2px dashed var(--line);border-radius:16px;padding:10px 12px;margin-bottom:16px}
+summary{cursor:pointer;font-weight:700}
+.tabla{overflow-x:auto}table{margin:10px auto;border-collapse:collapse}td,th{border:1px dashed var(--line);padding:4px 10px;font-size:.85rem}
+.tipo{display:block;font-size:.75rem;font-weight:600;color:var(--soft)}
+.panel{--t:var(--lila);--b:var(--lila-l);max-width:560px;margin:0 auto;border:2px dashed var(--b);border-radius:20px;padding:20px 16px}
+.dibujo{display:flex;justify-content:center;align-items:center;min-height:200px;margin:8px 0}
+.dibujo svg{max-width:100%;height:auto}
+.opciones{display:grid;gap:10px;margin-top:10px}
+.opciones button.bien{background:var(--menta);border-color:var(--menta-l);border-style:solid}
+.opciones button.mal{background:var(--rosa);border-color:var(--rosa-l);border-style:solid}
+.barra{height:10px;border:2px dashed var(--line);border-radius:8px;overflow:hidden;margin:10px 0}
+.barra i{display:block;height:100%;background:var(--celeste)}
+#aviso{min-height:3em;margin:14px 0 4px;font-weight:700}
+.falla{border-top:2px dashed var(--line);padding:12px 0}
+@media (prefers-reduced-motion:reduce){.giro{transition:none}}
+</style>
+
+<main>
+<header>
+<h1>Nomenclatura orgánica</h1>
+<p>Química Orgánica II: la química del carbono</p>
+<div class="guia"><b>NC</b>: nombre común &nbsp; <b>NI</b>: nombre IUPAC &nbsp; <b>NT</b>: nombre trivial<br>En <b style="color:#c0182b">rojo y resaltado</b>: nombres importantes</div>
+</header>
+<nav class="fila">
+<button id="tabF" aria-pressed="true">Flashcards</button>
+<button id="tabS" aria-pressed="false">Simulacro</button>
+</nav>
+<section id="flash">
+<p>Toca una tarjeta para darle la vuelta.</p>
+<div class="fila" id="filtro"></div>
+<div class="fila"><button id="mezclar">Mezclar</button><button id="tapar">Tapar todas</button></div>
+<div id="mazos"></div>
+</section>
+<section id="simu" hidden>
+<div class="fila" id="temas"></div>
+<div class="panel" id="panel"></div>
+</section>
+<footer style="margin-top:36px;padding-top:12px;border-top:2px dashed var(--line);font-size:.75rem;color:var(--soft)">Una colaboración de parte de sus docentes: Kate y Estefany</footer>
+</main>
+
+<script>
+const D=34.64;
+/* ---- dibujo de las estructuras ---- */
+function mol(){
+ const at=[],bd=[];
+ const p=(x,y,l)=>{let i=at.findIndex(a=>Math.hypot(a.x-x,a.y-y)<3);if(i<0){i=at.push({x,y,l})-1}else if(l)at[i].l=l;return i};
+ const b=(i,j,o=1,c)=>{const e=bd.find(e=>(e.i==i&&e.j==j)||(e.i==j&&e.j==i));if(!e)bd.push({i,j,o,c});else if(o>e.o){e.o=o;e.c=c}};
+ const path=(...q)=>{const ids=q.map(a=>p(...a));ids.slice(1).forEach((j,k)=>b(ids[k],j));return ids};
+ const ring=(cx,cy,dbl=[])=>{const v=[-90,-30,30,90,150,210].map(g=>p(cx+40*Math.cos(g*Math.PI/180),cy+40*Math.sin(g*Math.PI/180)));
+  v.forEach((i,k)=>b(i,v[(k+1)%6],dbl.includes(k)?2:1,[cx,cy]));return v};
+ const sub=(i,dx,dy,l)=>{const j=p(at[i].x+dx,at[i].y+dy,l);b(i,j);return j};
+ const dbl=(i,j,o=2)=>{bd.find(e=>(e.i==i&&e.j==j)||(e.i==j&&e.j==i)).o=o};
+ return {at,bd,p,b,path,ring,sub,dbl};
+}
+const UP=[0,-40],DN=[0,40],UR=[D,-20],UL=[-D,-20],DR=[D,20],DL=[-D,20];
+function svg(draw){
+ const m=mol();draw(m);
+ const {at,bd}=m;let s='',x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ const line=(a,b,c,d)=>s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+ bd.forEach(({i,j,o,c})=>{
+  const A=at[i],B=at[j],dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+  const ta=A.l=='CH2'&&ux>.9?27:A.l?13:0,tb=B.l?13:0;
+  const ax=A.x+ux*ta,ay=A.y+uy*ta,bx=B.x-ux*tb,by=B.y-uy*tb;
+  let nx=-uy,ny=ux;
+  const seg=(k,r)=>line(ax+nx*k+ux*r,ay+ny*k+uy*r,bx+nx*k-ux*r,by+ny*k-uy*r);
+  if(o==2&&c){if((c[0]-A.x)*nx+(c[1]-A.y)*ny<0){nx=-nx;ny=-ny}seg(0,0);seg(6,5)}
+  else if(o==2){seg(-3,0);seg(3,0)}
+  else if(o==3){seg(-5,0);seg(0,0);seg(5,0)}
+  else seg(0,0);
+ });
+ at.forEach(a=>{
+  let l=a.x,r=a.x,t=a.y,u=a.y;
+  if(a.l){
+   const n=a.l.length,w=[...a.l].reduce((t,c)=>t+(/\d/.test(c)?8:c=='-'?6:12),0);
+   // el átomo que se enlaza queda sobre el punto
+   let anc='middle',tx=a.x;
+   if(n>1){if(['HO','H3C','H2N','HOOC','KOOC','OHC','O2N'].includes(a.l)){anc='end';tx=a.x+7}else{anc='start';tx=a.x-7}}
+   l=anc=='end'?tx-w:anc=='start'?tx:a.x-8;r=anc=='end'?tx:anc=='start'?tx+w:a.x+8;t=a.y-12;u=a.y+12;
+   if(a.l!='+'&&/[ONSKBC][a-z0-9-]|[ONSK]/.test(a.l))s+=`<rect x="${l-1}" y="${t}" width="${r-l+2}" height="24" rx="9" fill="${a.l.includes('O')?'#fbe3ec':/Br|Cl/.test(a.l)?'#e3f6ec':'#e2f1fb'}" stroke="none"/>`;
+   const txt=a.l.replace(/(\d)/g,'<tspan font-size="12" dy="4">$1</tspan><tspan dy="-4">&#8203;</tspan>');
+   s+=`<text x="${tx}" y="${a.y+6}" text-anchor="${anc}">${txt}</text>`;
+  }
+  x0=Math.min(x0,l);x1=Math.max(x1,r);y0=Math.min(y0,t);y1=Math.max(y1,u);
+ });
+ if(m.paren){const [a,b,c,d]=m.paren;s+=`<path fill="none" d="M${a} ${c}Q${a-14} ${(c+d)/2} ${a} ${d}M${b} ${c}Q${b+14} ${(c+d)/2} ${b} ${d}"/>`;x0=Math.min(x0,a-10);y0=Math.min(y0,c);y1=Math.max(y1,d)}
+ let w=x1-x0+24,h=y1-y0+24;const W=Math.max(w,230),H=Math.max(h,150);
+ return `<svg viewBox="${x0-12-(W-w)/2} ${y0-12-(H-h)/2} ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Estructura química" stroke="#3d3a52" stroke-width="2" stroke-linecap="round" font-family="Nunito,system-ui,sans-serif" font-size="17" font-weight="700"><g>${s.replace(/<text/g,'<text stroke="none" fill="#3d3a52"')}</g></svg>`;
+}
+const K=[5,1,3];
+const R=2*D;
+/* ---- datos: n = [tipo, nombre correcto, tres distractores] ---- */
+const A='alcoholes',F='fenoles',H='anhidridos';
+const datos=[
+{g:A,d:m=>m.path([0,0,'H3C'],[48,-18,'OH']),n:[['NC','Alcohol metílico','Alcohol etílico','Alcohol propílico','Alcohol bencílico'],['NI','Metanol','Etanol','Propanol','Fenilmetanol']]},
+{g:A,d:m=>m.path([0,20],[D,0],[R,20,'OH']),n:[['NC','Alcohol etílico','Alcohol metílico','Alcohol propílico','Alcohol isopropílico'],['NI','Etanol','Metanol','Propanol','1,2-etanodiol']]},
+{g:A,d:m=>m.path([0,0],[D,20],[R,0],[3*D,20,'OH']),n:[['NC','Alcohol propílico','Alcohol isopropílico','Alcohol etílico','Alcohol 1,1-dimetilbutílico'],['NI','Propanol','2-Propanol','Etanol','1,2,3-Propanotriol']]},
+{g:A,d:m=>{const v=m.path([-D,20],[0,0],[D,20],[R,0],[3*D,20]);m.sub(v[1],...UR);m.sub(v[1],0,-44,'OH')},n:[['NC','Alcohol 1,1-dimetilbutílico','Alcohol isopropílico','Alcohol 2,2-dimetilbutílico','Alcohol 1,1-dimetilpropílico'],['NI','2-metil-2-pentanol','4-metil-2-pentanol','2-metil-2-butanol','2-metil-3-pentanol']]},
+{g:A,d:m=>{const v=m.path([-D,20],[0,0],[D,20]);m.sub(v[1],0,-42,'OH')},n:[['NC','Alcohol isopropílico','Alcohol propílico','Alcohol etílico','Alcohol 1,1-dimetilbutílico'],['NI','2-Propanol','Propanol','2-metil-2-pentanol','1,2-etanodiol']]},
+{g:A,d:m=>{const v=m.path([0,0],[D,20],[R,0],[3*D,20],[4*D,0],[5*D,20],[6*D,0]);m.sub(v[1],...DN);m.sub(v[4],0,-42,'OH')},n:[['NI','6-metil-3-heptanol','2-metil-5-heptanol','6-metil-2-heptanol','5-metil-3-hexanol']]},
+{g:A,d:m=>{const v=m.ring(0,0);m.sub(v[1],...UR,'OH');m.sub(v[4],...DL,'H3C')},n:[['NI','4-metilciclohexanol','3-metilciclohexanol','2-metilciclohexanol','Ciclohexanol']]},
+{g:A,d:m=>{const v=m.ring(0,0);m.sub(v[0],0,-42,'OH')},n:[['NI','Ciclohexanol','Fenol','4-metilciclohexanol','Fenilmetanol']]},
+{g:A,d:m=>{const v=m.path([0,0],[D,20],[R,40],[3*D,20],[4*D,40],[5*D,20],[6*D,40,'OH']);m.dbl(v[0],v[1],3);m.dbl(v[3],v[4])},n:[['NI','Hex-2-en-5-in-1-ol','Hex-4-en-1-in-6-ol','Hex-5-en-2-in-1-ol','Hex-3-en-5-in-1-ol']]},
+{g:A,d:m=>{const v=m.ring(0,0,[1,3,5]);const c=m.p(D+34,-40,'CH2');m.b(v[1],c);m.sub(c,62,0,'OH')},n:[['NC','Alcohol bencílico','Alcohol propílico','Alcohol metílico','Alcohol isopropílico'],['NI','Fenilmetanol','Fenol','Ciclohexanol','2-etilfenol']]},
+{g:A,d:m=>m.path([0,20,'HO'],[D,0],[R,20],[3*D,0,'OH']),n:[['NC','Etilenglicol','Glicerina','Alcohol etílico','Hidroquinona'],['NI','1,2-etanodiol','1,3-propanodiol','Etanol','1,2,3-Propanotriol']]},
+{g:A,d:m=>{const v=m.path([0,0,'HO'],[D,20],[R,0],[3*D,20],[4*D,0,'OH']);m.sub(v[2],0,-42,'OH')},n:[['NC','Glicerol o glicerina','Etilenglicol','Resorcinol','Alcohol propílico'],['NI','1,2,3-Propanotriol','1,2-etanodiol','1,3-propanodiol','2-Propanol']]},
+{g:F,d:m=>{const v=m.ring(0,0,K);m.sub(v[0],...UP,'OH');const c=m.sub(v[1],...UR);m.sub(c,...DR,'CH3')},n:[['NI','2-etilfenol','3-etilfenol','4-etilfenol','2-metilfenol'],['Con prefijo','o-etilfenol','m-etilfenol','p-etilfenol','o-metilfenol']]},
+{g:F,d:m=>{const v=m.ring(0,0,K);m.sub(v[0],...UP,'OH')},n:[['NI','Hidroxibenceno','Ciclohexanol','Fenilmetanol','Benceno-1,4-diol'],['NT','Fenol','Resorcinol','Hidroquinona','Alcohol bencílico']]},
+{g:F,d:m=>{m.ring(0,0,[0,2,4]);const v=m.ring(R,0,[0,2]);m.sub(v[1],...UR,'OH')},n:[['','2-naftol','1-naftol','2-antrol','2-fenantrol'],['NI','Naftalen-2-ol','Naftalen-1-ol','Antracen-2-ol','Fenantren-2-ol']]},
+{g:F,d:m=>{const v=m.ring(0,0,K);m.sub(v[0],...UP,'OH');m.sub(v[2],...DR,'OH')},n:[['NI','Benceno-1,3-diol','Benceno-1,2-diol','Benceno-1,4-diol','Benceno-1,3,5-triol'],['NT','Resorcinol','Hidroquinona','Catecol','Fenol']]},
+{g:F,d:m=>{m.ring(0,0,[3,5,1]);m.ring(R,0,[0,2]);const v=m.ring(2*R,0,[0,2]);m.sub(v[0],...UP,'OH')},n:[['','1-antrol','2-antrol','9-antrol','1-naftol'],['NI','Antracen-1-ol','Antracen-2-ol','Fenantren-1-ol','Naftalen-1-ol']]},
+{g:F,d:m=>{const v=m.ring(0,0,[0,2,4]);m.sub(v[0],...UP,'CH3');m.sub(v[1],...UR,'OH');m.sub(v[5],...UL,'HO')},n:[['NI','2-metilbenceno-1,3-diol','4-metilbenceno-1,3-diol','5-metilbenceno-1,3-diol','2-metilbenceno-1,4-diol'],['Con nombre trivial','2-metilresorcinol','4-metilresorcinol','2-metilhidroquinona','2-etilresorcinol']]},
+{g:F,d:m=>{m.ring(0,0,[2]);const l=m.ring(-R,0,[5,1,3]);const u=m.ring(D,-60,[5,1,3]);m.sub(l[3],...DN,'OH');m.sub(u[1],...UR,'OH')},n:[['','1,7-fenantrodiol','2,7-fenantrodiol','1,6-fenantrodiol','1,7-antracenodiol']]},
+{g:F,d:m=>{const v=m.ring(0,0,K);m.sub(v[0],...UP,'OH');m.sub(v[3],...DN,'OH')},n:[['NI','Benceno-1,4-diol','Benceno-1,3-diol','Benceno-1,2-diol','Hidroxibenceno'],['NT','Hidroquinona','Resorcinol','Catecol','Fenol']]},
+{g:H,d:m=>{const v=m.path([0,20],[D,0],[R,20,'O'],[3*D,40],[3*D,80]);m.sub(v[1],0,-40,'O');m.sub(v[3],...UR,'O');m.dbl(v[1],m.p(D,-40));m.dbl(v[3],m.p(4*D,20))},n:[['','Anhídrido acético','Anhídrido propiónico','Anhídrido fórmico','Anhídrido butírico']]},
+{g:H,d:m=>{const v=m.path([-D,0],[0,20],[D,0],[R,20,'O'],[3*D,40],[3*D,80],[R,100]);m.sub(v[2],0,-40,'O');m.sub(v[4],...UR,'O');m.dbl(v[2],m.p(D,-40));m.dbl(v[4],m.p(4*D,20))},n:[['','Anhídrido propiónico','Anhídrido acético','Anhídrido butírico','Anhídrido fórmico']]}
+];
+
+/* ---- páginas nuevas ---- */
+const E='eteres',Q='aldehidos',C='acidos',N='aminas',AA='aminoacidos',T='heterociclos',O='nitro';
+const q=(g,d,...n)=>datos.push({g,d,n:n.map(t=>t.split('|'))});
+const ch=(...v)=>m=>m.path(...v);
+// éteres
+q(E,ch([0,20],[D,0,'O'],[R,20],[3*D,0]),'NI|Etil metil éter|Dietil éter|Etil vinil éter|Metil propil éter');
+q(E,ch([0,20],[D,0],[R,20,'O'],[3*D,0],[4*D,20]),'NI|Dietil éter|Dipropil éter|Etil metil éter|Etil vinil éter','Otro nombre|Éter dietílico|Éter dimetílico|Éter dipropílico|Éter divinílico','Otro nombre|Éter etílico|Éter metílico|Éter propílico|Éter vinílico','Otro nombre|Éter sulfúrico|Anisol|Guayacol|Éter metílico');
+q(E,m=>{const v=m.path([0,0],[D,20],[R,0,'O'],[3*D,20],[4*D,0],[5*D,20]);m.dbl(v[0],v[1])},'NI|Propil vinil éter|Etil vinil éter|Dipropil éter|Etil propil éter');
+q(E,m=>{const v=m.path([0,0],[D,20],[R,0,'O'],[3*D,20],[4*D,0]);m.dbl(v[0],v[1])},'NI|Etil vinil éter|Propil vinil éter|Dietil éter|Etil metil éter');
+const metoxi=(oh)=>m=>{const v=m.ring(0,0,K);const o=m.sub(v[0],0,-42,'O');m.sub(o,...UL);if(oh)m.sub(v[1],...UR,'OH')};
+q(E,metoxi(true),'NT|Guayacol|Anisol|Resorcinol|Catecol');
+const diaril=(z,me)=>m=>{const a=m.ring(0,0,[0,2,4]);const b=m.ring(4*D,0,[0,2,4]);const x=m.p(R,-40,z);m.b(a[1],x);m.b(x,b[5]);if(z=='N')m.p(R,-58,'H');if(me)m.sub(b[2],...DR)};
+q(E,diaril('O',true),'NI|1-metil-fenoxibenceno|1-etil-fenoxibenceno|1-metil-fenilbenceno|Fenoxibenceno');
+q(E,metoxi(false),'NI|Fenil metil éter|Etil fenil éter|Difenil éter|Ciclohexil metil éter','NT|Anisol|Guayacol|Fenol|Anilina');
+q(E,diaril('O'),'NI|Difenil éter|Fenil metil éter|Ciclobutil fenil éter|Dibencil éter');
+q(E,m=>{const v=m.path([0,0],[-38,-24],[-76,0],[-38,24],[0,0]);const o=m.sub(v[0],D,-20,'O');const r=m.ring(3*D,20,[0,2,4]);m.b(o,r[5])},'NI|Ciclobutil fenil éter|Ciclopropil fenil éter|Ciclohexil fenil éter|Difenil éter');
+// aldehídos
+q(Q,ch([0,0,'H'],[46,-24,'CHO']),'NI|Metanal|Etanal|Metanol|Propanal','NT|Formaldehído|Acetaldehído|Propionaldehído|Glioxal');
+q(Q,ch([0,0,'H3C'],[46,-24,'CHO']),'NI|Etanal|Metanal|Etanol|Propanal','NT|Acetaldehído|Formaldehído|Propionaldehído|Acroleína');
+q(Q,ch([0,0],[D,20],[R,0,'CHO']),'NI|Propanal|Etanal|Propenal|Butanal','NT|Propionaldehído|Acetaldehído|Acrilaldehído|Malonaldehído');
+q(Q,m=>{const v=m.path([0,0],[D,-20],[R,0],[3*D,-20],[4*D,0],[5*D,-20,'CHO']);const a=m.sub(v[3],...UP);const b=m.sub(a,...UL);m.dbl(a,b)},'NI|3-propilpent-4-enal|3-propilpent-1-enal|3-etilhex-4-enal|3-propilpentanal');
+q(Q,m=>{const v=m.path([0,0],[D,20],[R,0,'CHO']);m.dbl(v[0],v[1])},'NI|Propenal|Propanal|Etanal|But-2-enal','NT|Acrilaldehído|Propionaldehído|Acetaldehído|Malonaldehído','NT|Acroleína|Glioxal|Formaldehído|Gliceraldehído');
+q(Q,m=>{const v=m.path([0,20],[D,0],[R,20],[3*D,0,'CHO']);m.sub(v[2],...DN,'OH')},'NI|2-hidroxibutanal|3-hidroxibutanal|2-hidroxipropanal|2-hidroxibutanol');
+q(Q,m=>{const v=m.path([0,20,'HO'],[D,0],[R,20],[3*D,0,'CHO']);m.sub(v[2],...DN,'OH')},'NI|2,3-dihidroxipropanal|1,2-dihidroxipropanal|2,3-dihidroxibutanal|2-hidroxipropanal','NT|Gliceraldehído|Glioxal|Malonaldehído|Glicerina');
+q(Q,m=>{m.ring(0,0,[0,2,4]);const v=m.ring(R,0,[0,2]);const a=m.sub(v[1],...UR);const b=m.sub(a,...DR);m.sub(b,...UR,'CHO')},'NI|3-(2-naftil)propanal|3-(1-naftil)propanal|2-(2-naftil)etanal|3-(2-antril)propanal');
+q(Q,m=>{const k=28.28;const v=m.path([0,0],[D,20],[R,0],[R+k,k],[R+2*k,2*k],[R+3*k,3*k]);m.sub(v[2],...UP,'CHO');m.dbl(v[3],v[4],3);m.sub(v[5],...UR,'OH');const c=m.sub(v[5],...DN);m.dbl(v[5],c)},'NI|2-etil-5-hidroxihex-5-en-3-inal|2-etil-5-hidroxihex-3-en-5-inal|5-etil-2-hidroxihex-1-en-3-inal|2-metil-5-hidroxihex-5-en-3-inal');
+q(Q,ch([0,0,'OHC'],[46,-24,'CHO']),'NI|Etanodial|Etanal|Propanodial|Butanodial','NT|Glioxal|Malonaldehído|Succinaldehído|Acetaldehído');
+q(Q,ch([0,0,'OHC'],[D,20],[R,0,'CHO']),'NI|Propanodial|Etanodial|Butanodial|Propanal','NT|Malonaldehído|Glioxal|Succinaldehído|Propionaldehído');
+q(Q,ch([0,20,'OHC'],[D,0],[R,20],[3*D,0,'CHO']),'NI|Butanodial|Propanodial|Etanodial|Butanal','NT|Succinaldehído|Malonaldehído|Glioxal|Gliceraldehído');
+// ácidos
+q(C,ch([0,0,'H'],[46,-24,'COOH']),'NI|Ácido metanoico|Ácido etanoico|Ácido propanoico|Ácido etanodioico','NT|Ácido fórmico|Ácido acético|Ácido oxálico|Ácido propiónico');
+q(C,ch([0,0,'H3C'],[46,-24,'COOH']),'NI|Ácido etanoico|Ácido metanoico|Ácido propanoico|Ácido etanodioico','NT|Ácido acético|Ácido fórmico|Ácido propiónico|Ácido oxálico');
+q(C,ch([0,0],[D,20],[R,0,'COOH']),'NI|Ácido propanoico|Ácido etanoico|Ácido propenoico|Ácido butanoico','NT|Ácido propiónico|Ácido acético|Ácido acrílico|Ácido malónico');
+q(C,m=>{const v=m.path([0,0],[D,20],[R,0,'COOH']);m.dbl(v[0],v[1]);m.sub(v[1],...DN)},'NI|Ácido 2-metilpropenoico|Ácido propenoico|Ácido 2-metilpropanoico|Ácido 3-metilpropenoico','NT|Ácido metacrílico|Ácido acrílico|Ácido propiónico|Ácido malónico');
+q(C,m=>{const v=m.path([0,0],[D,20],[R,0,'COOH']);m.dbl(v[0],v[1])},'NI|Ácido propenoico|Ácido propanoico|Ácido 2-metilpropenoico|Ácido butenoico','NT|Ácido acrílico|Ácido metacrílico|Ácido propiónico|Ácido acético');
+q(C,m=>{const v=m.path([0,20],[D,0],[R,20],[3*D,0,'COOH']);const o=m.sub(v[1],...UP,'O');m.dbl(v[1],o)},'NI|Ácido 3-oxobutanoico|Ácido 2-oxobutanoico|Ácido 3-hidroxibutanoico|Ácido 3-oxopropanoico');
+q(C,m=>{const v=[-90,-18,54,126,198].map(g=>m.p(36*Math.cos(g*Math.PI/180),36*Math.sin(g*Math.PI/180)));v.forEach((a,k)=>m.b(a,v[(k+1)%5],k==2?2:1,[0,0]));m.sub(v[1],40,-8,'COOH')},'NI|Ácido 2-ciclopenteno-1-carboxílico|Ácido 3-ciclopenteno-1-carboxílico|Ácido 1-ciclopenteno-1-carboxílico|Ácido 2-ciclohexeno-1-carboxílico');
+q(C,m=>{const v=m.ring(0,0,K);const a=m.sub(v[0],...UP);m.sub(a,...UL,'HOOC')},'NI|Ácido 2-feniletanoico|Ácido benzoico|Ácido 3-fenilpropanoico|Ácido 2-ciclohexiletanoico');
+q(C,m=>{const v=m.ring(0,0,K);m.sub(v[0],...UP,'COOH')},'NI|Ácido benzoico|Ácido 2-feniletanoico|Ácido ftálico|Ácido acetilsalicílico');
+q(C,ch([0,0,'HOOC'],[46,-24,'COOH']),'NI|Ácido etanodioico|Ácido etanoico|Ácido propanodioico|Ácido butanodioico','NT|Ácido oxálico|Ácido malónico|Ácido succínico|Ácido acético');
+q(C,ch([0,0,'HOOC'],[D,20],[R,0,'COOH']),'NI|Ácido propanodioico|Ácido etanodioico|Ácido butanodioico|Ácido propanoico','NT|Ácido malónico|Ácido oxálico|Ácido succínico|Ácido propiónico');
+q(C,ch([0,20,'HOOC'],[D,0],[R,20],[3*D,0,'COOH']),'NI|Ácido butanodioico|Ácido propanodioico|Ácido etanodioico|Ácido butanoico','NT|Ácido succínico|Ácido malónico|Ácido oxálico|Ácido ftálico');
+q(C,m=>{const v=m.ring(0,0,[5,3]);m.sub(v[1],...UR,'COO-CH3');m.sub(v[2],...DR,'COOH')},'NI|Ácido 2-(acetiloxi)-benzoico|Ácido 3-(acetiloxi)-benzoico|Ácido 2-hidroxibenzoico|Ácido 2-metilbenzoico','NT|Ácido acetilsalicílico|Ácido ftálico|Ácido salicílico|Ácido benzoico');
+q(C,m=>{const v=m.ring(0,0,[5,1,3]);m.sub(v[1],...UR,'COOH');m.sub(v[2],...DR,'COOH')},'NI|Ácido o-bencenodicarboxílico|Ácido m-bencenodicarboxílico|Ácido p-bencenodicarboxílico|Ácido o-hidroxibenzoico','NT|Ácido ftálico|Ácido benzoico|Ácido acetilsalicílico|Ácido succínico');
+q(C,m=>{const v=m.path([0,20,'HOOC'],[D,0],[R,20]);m.dbl(v[1],v[2]);m.sub(v[2],...UR,'COOH');m.sub(v[2],...DN,'COOH')},'NI|Ácido eteno-1,1,2-tricarboxílico|Ácido etano-1,1,2-tricarboxílico|Ácido eteno-1,2-dicarboxílico|Ácido propeno-1,2,3-tricarboxílico','Otro nombre|Ácido 2-carboxibutenodioico|Ácido 2-carboxibutanodioico|Ácido butenodioico|Ácido 2-carboxipropanodioico');
+// aminas
+q(N,ch([0,20],[D,0],[R,20,'NH2']),'|Etilamina|Metilamina|Vinilamina|Propilamina','|Etanamina|Metanamina|Etenamina|Propanamina');
+q(N,m=>{const v=m.path([0,0],[D,20],[R,0,'NH']);m.sub(v[2],...UP)},'|N-metiletilamina|N-etiletilamina|N-metilpropilamina|Propilamina','|N-metiletanamina|N-etiletanamina|N-metilpropanamina|Propan-2-amina');
+q(N,m=>{const v=m.path([-R,0],[-D,20],[0,0,'N'],[D,20],[R,0]);const a=m.sub(v[2],...UP);m.sub(a,...UL)},'|Trietilamina|Dietilamina|Trimetilamina|Tripropilamina');
+q(N,m=>{const v=m.path([0,0],[D,20],[R,0,'NH2']);m.dbl(v[0],v[1])},'|Vinilamina|Etilamina|Fenilamina|Propilamina','|Etenamina|Etanamina|Propenamina|Metanamina');
+const hexilo=m=>{const v=m.ring(0,0);const n=m.sub(v[3],0,42);return n};
+q(N,m=>{const n=hexilo(m);m.at[n].l='NH';const a=m.sub(n,...DL);m.sub(a,...UL)},'|N-etilciclohexilamina|N-metilciclohexilamina|N-etilfenilamina|N-propilciclohexilamina','|N-etilciclohexanamina|N-metilciclohexanamina|N-etilbencenamina|N-propilciclohexanamina');
+q(N,m=>{const v=m.path([-3*D,20],[-R,0],[-D,20],[0,0,'N'],[D,20]);const a=m.sub(v[3],...UP);m.sub(a,...UL)},'|N-etil-N-metilpropilamina|N,N-dietilpropilamina|N-etil-N-metilbutilamina|N-metil-N-propilpropilamina','|N-etil-N-metilpropanamina|N,N-dietilpropanamina|N-etil-N-metilbutanamina|N,N-dimetilpropanamina');
+q(N,m=>{const v=m.ring(0,0,K);m.sub(v[0],...UP,'NH2')},'|Fenilamina|Difenilamina|Etilamina|Vinilamina','|Anilina|Anisol|Piridina|Fenol');
+q(N,diaril('N'),'|Difenilamina|Fenilamina|Trietilamina|Dibencilamina');
+q(N,m=>{const n=hexilo(m);m.at[n].l='N';const a=m.sub(n,...DL);const b=m.sub(a,...UL);m.sub(b,...DL);m.sub(n,...DR)},'|N-metil-N-propilciclohexilamina|N-etil-N-propilciclohexilamina|N-etil-N-metilciclohexilamina|N-metil-N-propilfenilamina','|N-metil-N-propilciclohexanamina|N-etil-N-propilciclohexanamina|N,N-dimetilciclohexanamina|N-metil-N-propilbencenamina');
+// aminoácidos
+const amino=r=>m=>{const a=m.p(0,0);m.sub(a,...UR,'NH2');const c=m.sub(a,...DN);const o=m.sub(c,...DR,'O');m.dbl(c,o);m.sub(c,...DL,'HO');r(m,a)};
+q(AA,amino((m,a)=>m.sub(a,...UL)),'NI|Ácido 2-aminopropanoico|Ácido 2-aminoetanoico|Ácido 3-aminopropanoico|Ácido 2-aminobutanoico','Aminoácido|Alanina|Glicina|Valina|Anilina');
+q(AA,amino(()=>{}),'NI|Ácido 2-aminoetanoico|Ácido 2-aminopropanoico|Ácido aminometanoico|Ácido 2-hidroxietanoico','Aminoácido|Glicina|Alanina|Valina|Glicerina');
+q(AA,amino((m,a)=>{const b=m.sub(a,...UL);m.sub(b,...UP);m.sub(b,...DL)}),'NI|Ácido 2-amino-3-metilbutanoico|Ácido 3-amino-2-metilbutanoico|Ácido 2-amino-3-metilpentanoico|Ácido 2-aminopentanoico','Aminoácido|Valina|Alanina|Glicina|Leucina');
+// heterociclos
+const poli=(m,cx,cy,r,ang,lab,dob)=>{const v=ang.map((g,k)=>m.p(cx+r*Math.cos(g*Math.PI/180),cy+r*Math.sin(g*Math.PI/180),lab[k]));v.forEach((a,k)=>m.b(a,v[(k+1)%v.length],dob.includes(k)?2:1,[cx,cy]));return v};
+const nh=(m,i)=>m.p(m.at[i].x,m.at[i].y-18,'H');
+const cinco=(lab,dob,h)=>m=>{const v=poli(m,0,0,38,[-54,18,90,162,234],lab,dob);if(h)nh(m,v[0])};
+const seis=(lab,dob,h)=>m=>{const v=poli(m,0,0,40,[-90,-30,30,90,150,210],lab,dob);if(h)nh(m,v[0])};
+q(T,cinco(['N'],[1,3],true),'|Pirrol|Pirazol|Imidazol|Piridina','|Azol|Azina|1,2-diazol|1,3-tiazol');
+q(T,cinco(['N','N'],[1,3],true),'|Pirazol|Imidazol|Pirrol|Pirimidina','|1,2-diazol|1,3-diazol|1,3-diazina|Azol');
+q(T,cinco(['N',null,'N'],[1,3],true),'|Imidazol|Pirazol|Pirrol|Tiazol','|1,3-diazol|1,2-diazol|1,3-diazina|1,3-tiazol');
+q(T,cinco(['S',null,'N'],[1,3]),'|Tiazol|Imidazol|Pirazol|Pirrol','|1,3-tiazol|1,3-diazol|1,2-diazol|1,3-diazina');
+q(T,cinco(['N'],[1],true),'|2-pirrolina|Pirrol|Piperidina|Pirazol');
+q(T,seis(['N'],[0,2,4]),'|Piridina|Pirimidina|Piperidina|Pirrol','|Azina|Azol|1,3-diazina|Purina');
+q(T,seis(['N',null,'N'],[0,2,4]),'|Pirimidina|Piridina|Purina|Imidazol','|1,3-diazina|1,3-diazol|1,2-diazol|Azina');
+q(T,seis(['N'],[],true),'|Piperidina|Piridina|2-pirrolina|Pirimidina','|Perhidropiridina|Perhidropirrol|Perhidropirimidina|Azina');
+const fus=(m,lab,dob)=>poli(m,D+27.53,0,34.03,[144,216,288,0,72],lab,dob);
+q(T,m=>{m.ring(0,0,[1,3,5]);const v=fus(m,[null,null,'N'],[3]);nh(m,v[2])},'|Indol|Purina|Pirrol|Imidazol','|Benzopirrol|Benzoimidazol|Benzopirazol|Benzopiridina');
+q(T,m=>{const a=m.ring(0,0,[5,3,1]);m.at[a[5]].l='N';m.at[a[3]].l='N';const v=fus(m,[null,null,'N',null,'N'],[3]);nh(m,v[2])},'|Purina|Indol|Pirimidina|Imidazol');
+// nitrocompuestos
+q(O,m=>{const v=m.ring(0,0,[0,2,4]);m.sub(v[1],...UR,'NO2');m.sub(v[2],...DR);m.sub(v[3],...DN,'NO2');m.sub(v[5],...UL,'O2N')},'NI|2-metil-1,3,5-trinitrobenceno|1-metil-3,5-dinitrobenceno|2-metil-1,3,4-trinitrobenceno|1,3,5-trinitrobenceno','Otro nombre|2,4,6-trinitrotolueno|2,4,5-trinitrotolueno|2,4-dinitrotolueno|2,4,6-trinitrofenol','Sigla|T.N.T.|D.D.T.|T.N.B.|P.V.C.');
+/* ---- compuestos añadidos según las observaciones y el libro ---- */
+const RS='radicales',CE='cetonas',SA='sales',ES='esteres',HA='haluros',HZ='hidrazinas',HX='hidroxilaminas',NT_='nitrilos',AM='amidas',SU='azufre',HO_='oxigenados';
+const ini=datos.length;
+const nota=t=>datos.at(-1).nota=t;
+const dob=(m,i,l)=>{const o=m.sub(i,...UP,l||'O');m.dbl(i,o);return o};
+const ben=(m,cx,cy)=>m.ring(cx,cy,[1,3,5]);
+const pent=(m,cx,cy,start,dobles=[],r=34)=>{const v=[0,1,2,3,4].map(k=>{const g=(start+72*k)*Math.PI/180;return m.p(cx+r*Math.cos(g),cy+r*Math.sin(g))});v.forEach((a,k)=>m.b(a,v[(k+1)%5],dobles.includes(k)?2:1,[cx,cy]));return v};
+// fenoles (tres primeros del libro)
+q(F,m=>{const v=m.ring(0,0,K);m.sub(v[0],...UP,'OH');m.sub(v[2],...DR)},'NI|3-metilfenol|2-metilfenol|4-metilfenol|3-etilfenol','Con prefijo|m-metilfenol|o-metilfenol|p-metilfenol|m-etilfenol','Tradicional|m-cresol|o-cresol|p-cresol|Resorcinol');
+q(F,m=>{const v=m.ring(0,0,[0,2,4]);m.sub(v[0],...UP);m.sub(v[5],...UL,'Br');const i=m.sub(v[4],...DL);m.sub(i,...DN);m.sub(i,...UL);m.sub(v[2],...DR,'OH')},'NI|4-bromo-3-isopropil-5-metilfenol|4-bromo-5-isopropil-3-metilfenol|2-bromo-3-isopropil-5-metilfenol|4-bromo-3-propil-5-metilfenol','NI|4-bromo-3-metil-5-(1-metiletil)fenol|4-bromo-5-metil-3-(2-metiletil)fenol|3-bromo-4-metil-5-(1-metiletil)fenol|4-bromo-3-etil-5-(1-metiletil)fenol');
+q(F,m=>{const a=m.ring(0,0,[0,2,4]);const v=m.ring(R,0,[0,2]);m.sub(v[1],...UR,'OH');m.sub(a[4],...DL,'Br')},'NI|6-bromonaftalen-2-ol|7-bromonaftalen-2-ol|6-bromonaftalen-1-ol|3-bromonaftalen-2-ol','Otro nombre|6-bromo-2-naftol|6-bromo-1-naftol|2-bromo-6-antrol|7-bromo-2-naftol','Otro nombre|6-bromo-2-naftalenol|5-bromo-2-naftalenol|6-bromo-1-naftalenol|2-bromo-6-antracenol');
+// radicales y sales de alcoholes y fenoles
+q(RS,ch([0,0],[D,20],[R,0],[3*D,20],[4*D,0],[5*D,20,'O-']),'Radical|Pentiloxi|Butiloxi|Hexiloxi|Propoxi');
+q(RS,m=>{const v=m.path([0,0],[D,20],[R,0],[3*D,20,'O-']);m.dbl(v[0],v[1])},'Radical|Aliloxi|Propoxi|Viniloxi|Pentiloxi');
+q(RS,ch([0,20],[D,0],[R,20],[3*D,0,'O-']),'Radical|Propoxi|Etoxi|Aliloxi|Butoxi');
+q(RS,ch([0,0,'H3C'],[46,-24,'ONa']),'|Metanolato de sodio|Etanolato de sodio|Metanolato de potasio|Metanoato de sodio','|Metóxido de sodio|Etóxido de sodio|Metóxido de potasio|Fenóxido de sodio');
+q(RS,m=>{const v=m.ring(0,0,K);m.sub(v[0],...UP,'OK')},'|Fenolato de potasio|Fenolato de sodio|Benzoato de potasio|Metanolato de potasio','|Fenóxido de potasio|Fenóxido de sodio|Metóxido de potasio|Etóxido de potasio');
+// éteres complejos
+q(E,ch([0,20,'HO'],[D,0],[R,20],[3*D,0,'O'],[4*D,20],[5*D,0],[6*D,20,'OH']),"|2,2'-oxibis(etan-1-ol)|1,1'-oxibis(etan-1-ol)|2,2'-oxibis(propan-1-ol)|2,2'-oxibis(metan-1-ol)");
+q(E,ch([0,20],[D,0,'O'],[R,20],[3*D,0],[4*D,20,'O'],[5*D,0],[6*D,20,'O'],[7*D,0],[8*D,20],[9*D,0,'OH']),'|2-((2-metoxietoxi)metoxi)etan-1-ol|2-((2-etoxietoxi)metoxi)etan-1-ol|2-(2-metoxietoxi)etan-1-ol|1-((2-metoxietoxi)metoxi)propan-1-ol','Otro nombre|3,5,8-trioxanonan-1-ol|2,4,7-trioxanonan-1-ol|3,5,8-trioxaoctan-1-ol|3,6,9-trioxanonan-1-ol');
+const eter4=(z)=>m=>{const a=m.ring(0,0,[0,2,4]);const b=m.ring(4*D,0,[0,2,4]);const x=m.p(R,-40,'O');m.b(a[1],x);m.b(x,b[5]);m.sub(a[4],...DL,z?'HO':undefined);m.sub(b[2],...DR,z?'OH':undefined)};
+q(E,eter4(false),"|4,4'-oxibis(metilbenceno)|2,2'-oxibis(metilbenceno)|4,4'-oxibis(etilbenceno)|4,4'-oxidifenol");
+q(E,eter4(true),"|4,4'-oxidifenol|2,2'-oxidifenol|4,4'-oxibis(metilbenceno)|4,4'-oxibis(etan-1-ol)");
+// aldehídos que faltaban
+q(Q,m=>{const v=m.path([0,0,'OHC'],[D,-20],[R,0],[3*D,-20,'CHO']);m.sub(v[1],...UP,'CHO')},'NI|2-formilbutanodial|2-formilbutenodial|2-formilpropanodial|3-formilpentanodial','Otro nombre|Etano-1,1,2-tricarbaldehído|Eteno-1,1,2-tricarbaldehído|Etano-1,2-dicarbaldehído|Propano-1,2,3-tricarbaldehído');
+q(Q,m=>{const v=m.path([0,0,'OHC'],[D,-20],[R,0],[3*D,-20,'CHO']);m.dbl(v[1],v[2]);m.sub(v[1],...UP,'CHO')},'NI|2-formilbutenodial|2-formilbutanodial|2-formilpropenodial|3-formilpentenodial','Otro nombre|Eteno-1,1,2-tricarbaldehído|Etano-1,1,2-tricarbaldehído|Eteno-1,2-dicarbaldehído|Propeno-1,2,3-tricarbaldehído');
+q(Q,m=>{const v=m.ring(0,0);m.sub(v[1],...UR,'CHO')},'|Ciclohexanocarbaldehído|Benzaldehído|Ciclopentanocarbaldehído|Ciclohexanona');
+q(Q,m=>{const v=ben(m,0,0);m.sub(v[1],...UR,'CHO')},'|Benzaldehído|Ciclohexanocarbaldehído|Benzofenona|Acetofenona');
+// cetonas
+q(CE,m=>{const v=m.path([0,20],[D,0],[R,20]);dob(m,v[1])},'NI|Propanona|Butanona|Propanal|Etanona','NC|Dimetil cetona|Etil metil cetona|Dietil cetona|Difenil cetona','NT|Acetona|Acetofenona|Acetaldehído|Benzofenona');
+q(CE,m=>{const v=m.path([0,20],[D,0],[R,20],[3*D,0]);dob(m,v[1])},'NI|Butanona|Propanona|Butanal|Pentan-2-ona','NC|Etil metil cetona|Dimetil cetona|Dietil cetona|Metil propil cetona');
+q(CE,m=>{const v=m.path([-D,20],[0,0],[D,20],[R,0]);m.sub(v[1],...UP);dob(m,v[2])},'NI|3-metilbutan-2-ona|2-metilbutan-3-ol|3-metilpentan-2-ona|Pentan-2-ona','NC|Isopropil metil cetona|Isopropil etil cetona|Metil propil cetona|Etil metil cetona');
+q(CE,m=>{const v=m.path([0,0],[D,20],[R,0],[3*D,20],[4*D,0],[5*D,20],[6*D,0]);m.dbl(v[0],v[1]);dob(m,v[4])},'NI|Hept-6-en-3-ona|Hept-1-en-5-ona|Hex-5-en-3-ona|Hept-6-in-3-ona','NC|3-butenil etil cetona|3-butenil metil cetona|2-propenil etil cetona|Butil etil cetona');
+q(CE,m=>{const v=pent(m,0,0,0);const o=m.sub(v[0],40,0,'O');m.dbl(v[0],o)},'NI|Ciclopentanona|Ciclohexanona|Ciclopentanol|Ciclobutanona');
+q(CE,m=>{const v=pent(m,0,0,-90,[1]);dob(m,v[0]);m.sub(v[2],24,32)},'NI|3-Metil-2-ciclopenten-1-ona|2-Metil-2-ciclopenten-1-ona|3-Metil-3-ciclopenten-1-ona|3-Metil-2-ciclohexen-1-ona');
+q(CE,m=>{const v=m.ring(0,0);const a=m.sub(v[1],...UR,'O');m.dbl(v[1],a);const b=m.sub(v[4],...DL,'O');m.dbl(v[4],b)},'NI|Ciclohexano-1,4-diona|Ciclohexano-1,3-diona|Ciclohexano-1,2-diona|p-benzoquinona');
+q(CE,m=>{const a=m.ring(0,0,[0,2,4]);const c=m.p(R,-40);m.b(a[1],c);const b=m.ring(4*D,0,[0,2,4]);m.b(c,b[5]);dob(m,c)},'NI|Benzofenona|Acetofenona|Benzaldehído|p-benzoquinona','NC|Difenil cetona|Fenil metil cetona|Difenil éter|Dibencil cetona');
+q(CE,m=>{const a=ben(m,0,0);const c=m.sub(a[1],...UR);dob(m,c);m.sub(c,...DR)},'NI|Acetofenona|Benzofenona|Acetona|Benzaldehído','NC|Fenil metil cetona|Difenil cetona|Etil fenil cetona|Fenil metil éter');
+q(CE,m=>{const v=m.ring(0,0,[2,5]);const a=m.sub(v[1],...UR,'O');m.dbl(v[1],a);const b=m.sub(v[4],...DL,'O');m.dbl(v[4],b)},'NI|p-benzoquinona|o-benzoquinona|Hidroquinona|Ciclohexano-1,4-diona');
+const nafto=(orto)=>m=>{m.ring(0,0,[0,2,4]);const v=m.ring(R,0,orto?[2]:[1]);dob(m,v[0]);if(orto){const o=m.sub(v[1],...UR,'O');m.dbl(v[1],o)}else{const o=m.sub(v[3],...DN,'O');m.dbl(v[3],o)}};
+q(CE,nafto(true),'NI|Naftaleno-1,2-diona|Naftaleno-1,4-diona|Naftaleno-2,3-diona|Antraceno-1,2-diona','Otro nombre|1,2-naftoquinona|1,4-naftoquinona|1,2-benzoquinona|2,3-naftoquinona');
+q(CE,nafto(false),'NI|Naftaleno-1,4-diona|Naftaleno-1,2-diona|Naftaleno-2,3-diona|Antraceno-1,4-diona','Otro nombre|1,4-naftoquinona|1,2-naftoquinona|1,4-benzoquinona|2,3-naftoquinona');
+q(CE,m=>{const v=m.path([0,20],[D,0],[R,20],[3*D,0,'CHO']);dob(m,v[1])},'NI|3-oxobutanal|2-oxobutanal|3-hidroxibutanal|Ácido 3-oxobutanoico');
+q(CE,m=>{const v=m.path([0,0,'HO'],[D,20],[R,0],[3*D,20],[4*D,0,'COOH']);dob(m,v[2])},'NI|Ácido 4-hidroxi-3-oxobutanoico|Ácido 2-hidroxi-3-oxobutanoico|Ácido 4-hidroxi-2-oxobutanoico|4-hidroxi-3-oxobutanal');
+q(CE,m=>{const v=m.ring(0,0);m.sub(v[1],...UR,'CHO');const o=m.sub(v[3],...DN,'O');m.dbl(v[3],o)},'NI|3-oxociclohexanocarbaldehído|2-oxociclohexanocarbaldehído|4-oxociclohexanocarbaldehído|3-hidroxiciclohexanocarbaldehído');
+// sales de ácidos carboxílicos
+q(SA,ch([0,0,'H'],[46,-24,'COOK']),'NI|Metanoato de potasio|Etanoato de potasio|Metanoato de sodio|Metanolato de potasio','NT|Formiato de potasio|Acetato de potasio|Formiato de sodio|Oxalato de potasio');
+q(SA,ch([0,0,'H3C'],[46,-24,'COOK']),'NI|Etanoato de potasio|Metanoato de potasio|Etanoato de sodio|Propanoato de potasio','NT|Acetato de potasio|Formiato de potasio|Acetato de sodio|Acrilato de potasio');
+q(SA,m=>{const v=m.path([0,0],[D,20],[R,0,'COONa']);m.dbl(v[0],v[1])},'NI|Propenoato de sodio|Propanoato de sodio|Propenoato de potasio|Etanoato de sodio','NT|Acrilato de sodio|Acetato de sodio|Acrilato de potasio|Formiato de sodio');
+q(SA,m=>{const v=m.path([0,20],[D,0],[R,20],[3*D,0,'COONa']);dob(m,v[1])},'NI|3-oxobutanoato de sodio|2-oxobutanoato de sodio|3-oxobutanoato de potasio|3-hidroxibutanoato de sodio');
+q(SA,m=>{const v=pent(m,0,0,0);m.sub(v[0],42,0,'COOK')},'NI|Ciclopentanocarboxilato de potasio|Ciclohexanocarboxilato de potasio|Ciclopentanocarboxilato de sodio|Ciclopentanoato de sodio');
+q(SA,m=>{const v=ben(m,0,0);const c=m.sub(v[0],...UP);const a=m.sub(c,...UL,'O');m.dbl(c,a);const o=m.sub(c,...UR,'O');m.sub(o,...DR,'K')},'NT|Benzoato de potasio|Benzoato de sodio|Fenolato de potasio|Acetato de potasio');
+q(SA,ch([0,0,'KOOC'],[46,-24,'COOK']),'NT|Oxalato de potasio|Malonato de potasio|Oxalato de sodio|Formiato de potasio');
+q(SA,m=>{const v=m.ring(0,0,[5,1,3]);m.sub(v[1],...UR,'COOH');m.sub(v[2],...DR,'COONa')},'NI|2-carboxibenzoato de sodio|3-carboxibenzoato de sodio|2-carboxibenzoato de potasio|Benzoato de sodio','NT|Ftalato ácido de sodio|Ftalato ácido de potasio|Oxalato ácido de sodio|Benzoato ácido de sodio');
+// ésteres
+q(ES,ch([0,0,'H3C'],[46,-24,'COOCH3']),'NI|Etanoato de metilo|Metanoato de etilo|Etanoato de etilo|Propanoato de metilo','NT|Acetato de metilo|Formiato de metilo|Acetato de etilo|Propionato de metilo');
+const benzoilo=(m)=>{const v=ben(m,0,0);const c=m.sub(v[0],...UP);const a=m.sub(c,...UR,'O');m.dbl(c,a);const o=m.sub(c,...UL,'O');return o};
+q(ES,m=>{const v=ben(m,0,0);const c=m.sub(v[0],...UP);const a=m.sub(c,...UL,'O');m.dbl(c,a);const o=m.sub(c,...UR,'O');const a2=m.sub(o,...DR);m.ring(3*D,-60,[0,2,4])},'|Benzoato de fenilo|Etanoato de fenilo|Benzoato de bencilo|Benzoato de etilo');
+q(ES,m=>{const v=m.path([0,0,'H3C'],[46,-24,'COO']);const o=m.sub(v[1],52,0);const r=m.ring(46+52+34.64,-4,[1,3,5]);m.b(o,r[5])},'NI|Etanoato de fenilo|Etanoato de etilo|Benzoato de metilo|Metanoato de fenilo','NT|Acetato de fenilo|Formiato de fenilo|Benzoato de fenilo|Acetato de etilo');
+q(ES,m=>{const o=benzoilo(m);const a=m.sub(o,...DL);m.sub(a,...UL)},'|Benzoato de etilo|Benzoato de metilo|Etanoato de fenilo|Benzoato de propilo');
+q(ES,ch([0,20],[D,0],[R,20],[3*D,0],[4*D,20,'COO'],[5*D+16,0],[6*D+16,20]),'NI|Pentanoato de etilo|Butanoato de etilo|Hexanoato de etilo|Pentanoato de metilo','NT|Valerato de etilo|Butirato de etilo|Propionato de etilo|Valerato de metilo');
+q(ES,m=>{const o=benzoilo(m);const a=m.sub(o,...DL);const b=m.sub(a,-40,-8);const c=m.sub(a,-26,30);m.b(b,c)},'|Benzoato de ciclopropil|Benzoato de propil|Benzoato de ciclobutil|Benzoato de isopropil');
+q(ES,m=>{const v=m.path([0,0,'HO'],[D,20],[R,0,'COO']);m.sub(v[2],52,0);m.ring(R+52+D,20,[1,3,5])},'|2-hidroxietanoato de fenilo|2-hidroxietanoato de etilo|Etanoato de fenilo|2-hidroxipropanoato de fenilo');
+q(ES,m=>{const v=m.ring(0,0);const c=m.sub(v[1],...UR,'COO');const a=m.sub(c,48,14);m.sub(a,...UR)},'|Ciclohexanocarboxilato de etilo|Benzoato de etilo|Ciclohexanocarboxilato de metilo|Ciclopentanocarboxilato de etilo');
+// anhídridos
+q(H,m=>{ben(m,0,0);const x=D;const c1=m.p(x+27.5+11,-32.4);const o=m.p(x+61.5,0,'O');const c2=m.p(x+27.5+11,32.4);m.b(m.p(x,-20),c1);m.b(c1,o);m.b(o,c2);m.b(c2,m.p(x,20));const a=m.sub(c1,12,-38,'O');m.dbl(c1,a);const b=m.sub(c2,12,38,'O');m.dbl(c2,b)},'|Anhídrido ftálico|Anhídrido benzoico|Anhídrido acético|Anhídrido maleico');
+q(H,m=>{const v=ben(m,0,0);const c=m.sub(v[1],...UR);dob(m,c);const o=m.sub(c,...DR,'O');const d=m.sub(o,...UR);dob(m,d);const e=m.sub(d,...DR);const f=m.sub(e,...UR);const g=m.sub(f,...DR);m.sub(g,...UR)},'|Anhídrido benzoico pentanoico|Anhídrido benzoico butanoico|Anhídrido benzoico hexanoico|Pentanoato de fenilo');
+datos.at(-1).d=(m=>{const v=ben(m,0,0);const c=m.sub(v[1],...UR);dob(m,c);const o=m.sub(c,...DR,'O');const d=m.sub(o,...UR);dob(m,d);const e=m.sub(d,...DR);const f=m.sub(e,...UR);const g=m.sub(f,...DR);m.sub(g,...UR)});
+// haluros de ácido
+const acilo=(m,c,x)=>{dob(m,c);m.sub(c,...DR,x)};
+q(HA,m=>{const v=m.path([0,20],[D,0]);acilo(m,v[1],'Cl')},'|Cloruro de acetilo|Bromuro de acetilo|Cloruro de propanoilo|Cloruro de benzoilo');
+q(HA,m=>{const v=m.path([0,20],[D,0],[R,20],[3*D,0]);acilo(m,v[3],'Br')},'|Bromuro de butanoilo|Bromuro de propanoilo|Bromuro de pentanoilo|Cloruro de butanoilo');
+q(HA,m=>{const v=ben(m,0,0);const c=m.sub(v[1],...UR);acilo(m,c,'Br')},'|Bromuro de benzoilo|Bromuro de fenilo|Bromuro de ciclohexanocarbonilo|Cloruro de benzoilo');
+q(HA,m=>{const v=m.ring(0,0);const c=m.sub(v[1],...UR);acilo(m,c,'Br')},'|Bromuro de ciclohexanocarbonilo|Bromuro de benzoilo|Bromuro de ciclopentanocarbonilo|Cloruro de ciclohexanocarbonilo');
+q(HA,m=>{const v=m.path([0,20,'Br'],[D,0],[R,20],[3*D,0],[4*D,20,'Br']);dob(m,v[1]);dob(m,v[3])},'|Dibromuro de pentanoilo|Dibromuro de butanoilo|Dicloruro de pentanoilo|Bromuro de pentanoilo');
+q(HA,m=>{const v=m.path([0,20],[D,0],[R,20],[3*D,0]);m.dbl(v[1],v[2]);m.sub(v[1],...UP,'OH');acilo(m,v[3],'Br')},'|Bromuro de 3-hidroxibut-2-enoilo|Bromuro de 2-hidroxibut-2-enoilo|Bromuro de 3-hidroxibutanoilo|Bromuro de 3-hidroxiprop-2-enoilo');
+// amoniaco, aminas sencillas y sales de amonio
+const solo=(...t)=>m=>t.forEach(a=>m.p(...a));
+q(N,solo([0,0,'NH3']),'|Amoniaco|Amonio|Metilamina|Hidrazina');
+q(N,solo([0,0,'NH4Cl']),'|Cloruro de amonio|Amoniaco|Cloruro de metilamonio|Cloruro de sodio');
+q(N,ch([0,0,'NH2'],[0,44,'CH3']),'|Metilamina|Etilamina|Dimetilamina|Amoniaco');
+const ion=(m,x0,x1,y0,y1)=>{m.paren=[x0,x1,y0,y1];m.p(x1+24,(y0+y1)/2+8,'Cl-')};
+q(N,m=>{m.path([0,0,'NH3'],[0,44,'CH3']);m.p(-4,-22,'+');ion(m,-30,46,-34,62)},'|Cloruro de metilamonio|Cloruro de amonio|Cloruro de dimetilamonio|Metilamina');
+q(N,ch([-40,-26,'H3C'],[0,0,'NH'],[0,44,'CH3']),'|Dimetilamina|Metilamina|Trimetilamina|Etilamina');
+q(N,m=>{m.path([-42,-22,'H3C'],[0,0,'NH2'],[0,44,'CH3']);m.p(0,-24,'+');ion(m,-82,46,-36,62)},'|Cloruro de dimetilamonio|Cloruro de metilamonio|Cloruro de trimetilamonio|Dimetilamina');
+// hidrazinas
+const H_=(m,i,arriba)=>m.p(m.at[i].x,m.at[i].y+(arriba?-18:19),'H');
+q(HZ,m=>{const v=m.path([0,0],[D,20,'N'],[R,0,'NH2']);H_(m,v[1])},'|Metilhidrazina|Etilhidrazina|Metilhidroxilamina|Metilamina');
+q(HZ,m=>{const v=m.path([0,20],[D,0],[R,20,'N'],[3*D,0,'N'],[4*D,20]);H_(m,v[2]);H_(m,v[3],true)},'|1-etil-2-metilhidrazina|1-etil-1-metilhidrazina|1,2-dietilhidrazina|1-metil-2-propilhidrazina',"Otro nombre|N-etil-N'-metilhidrazina|N-etil-N-metilhidrazina|N,N'-dietilhidrazina|N-etil-N'-propilhidrazina");
+q(HZ,m=>{const v=m.path([0,20],[D,0],[R,20,'N'],[3*D,0,'N'],[4*D,20]);H_(m,v[2]);const c=m.sub(v[3],...UP);const a=m.sub(c,-16,-30);const b=m.sub(c,16,-30);m.b(a,b)},'|1-ciclopropil-2-etil-1-metilhidrazina|2-ciclopropil-1-etil-2-propilhidrazina|1-ciclopropil-2-etil-2-metilhidrazina|1-ciclobutil-2-etil-1-metilhidrazina',"Otro nombre|N-ciclopropil-N'-etil-N-metilhidrazina|N-ciclopropil-N-etil-N'-metilhidrazina|N-ciclobutil-N'-etil-N-metilhidrazina|N-ciclopropil-N',N'-dietilhidrazina");
+const vinil=(me)=>m=>{const v=m.path([0,20],[D,0],[R,20,'N'],[3*D,0,'N'],[4*D,20],[5*D,0]);m.dbl(v[0],v[1]);const a=m.sub(v[3],...UP);m.sub(a,20,-34);if(me)m.sub(v[2],...DN);else H_(m,v[2])};
+q(HZ,vinil(false),'|1,1-dietil-2-vinilhidrazina|1,2-dietil-1-vinilhidrazina|1,1-dimetil-2-vinilhidrazina|1,1-dietil-2-alilhidrazina',"Otro nombre|N,N-dietil-N'-vinilhidrazina|N,N'-dietil-N-vinilhidrazina|N,N-dimetil-N'-vinilhidrazina|N,N-dietil-N'-etilhidrazina");
+q(HZ,vinil(true),'|1,1-dietil-2-metil-2-vinilhidrazina|1,2-dietil-1-metil-2-vinilhidrazina|1,1-dietil-2-vinilhidrazina|1,1-dimetil-2-etil-2-vinilhidrazina',"Otro nombre|N,N-dietil-N'-metil-N'-vinilhidrazina|N,N'-dietil-N-metil-N'-vinilhidrazina|N,N-dietil-N'-vinilhidrazina|N,N-dimetil-N'-etil-N'-vinilhidrazina");
+q(HZ,m=>{const a=m.p(0,0,'N'),b=m.p(46,0,'N');m.b(a,b);const e=m.sub(a,...UL);m.sub(e,...DL);m.sub(b,22,-34);m.sub(b,22,34);const p=m.sub(a,-20,35);const r=m.ring(-40,35+34.64+0,[]);},'|1-etil-1-fenil-2,2-dimetilhidrazina|2-etil-1-fenil-1,2-dimetilhidrazina|1-etil-2-fenil-1,2-dimetilhidrazina|1-etil-1-bencil-2,2-dimetilhidrazina',"Otro nombre|N-etil-N-fenil-N',N'-dimetilhidrazina|N-etil-N'-fenil-N,N'-dimetilhidrazina|N-metil-N-fenil-N',N'-dietilhidrazina|N-etil-N-bencil-N',N'-dimetilhidrazina");
+datos.at(-1).d=m=>{const a=m.p(0,0,'N'),b=m.p(46,0,'N');m.b(a,b);const e=m.sub(a,...UL);m.sub(e,...DL);m.sub(b,22,-34);m.sub(b,22,34);const r=m.ring(-20,75,[1,3,5]);m.b(a,r[0])};
+// hidroxilaminas
+q(HX,m=>{const v=m.path([0,0],[D,-20,'N'],[R,0,'OH']);H_(m,v[1],true)},'|N-metilhidroxilamina|O-metilhidroxilamina|N-etilhidroxilamina|Metilhidrazina');
+q(HX,ch([0,0,'H2N'],[46,-20,'O'],[46+D,0],[46+R,-20]),'|O-etilhidroxilamina|N-etilhidroxilamina|O-metilhidroxilamina|Etilhidrazina');
+q(HX,m=>{const v=m.path([0,0],[D,20],[R,0,'N'],[3*D,20,'OH']);const c=m.sub(v[2],...UP);pent(m,R,-74,90)},'|N-ciclopentil-N-etilhidroxilamina|N-ciclohexil-N-etilhidroxilamina|N-ciclopentil-O-etilhidroxilamina|N-ciclopentil-N-metilhidroxilamina');
+q(HX,m=>{const r=ben(m,0,0);const n=m.sub(r[2],...DR,'N');H_(m,n,true);const o=m.sub(n,...UR,'O');m.sub(o,...DR)},'|N-fenil-O-metilhidroxilamina|O-fenil-N-metilhidroxilamina|N-fenil-O-etilhidroxilamina|N-bencil-O-metilhidroxilamina');
+q(HX,m=>{const r=ben(m,0,0);const n=m.sub(r[1],...UR,'N');H_(m,n,true);const o=m.sub(n,...DR,'O');const s2=m.ring(4*D,-20-0,[0,2,4]);m.b(o,s2[5]===o?s2[4]:s2[4])},'|N,O-difenilhidroxilamina|N,N-difenilhidroxilamina|N-fenil-O-metilhidroxilamina|Difenilamina');
+datos.at(-1).d=m=>{const r=ben(m,0,0);const n=m.sub(r[1],...UR,'N');H_(m,n,true);const o=m.sub(n,...DR,'O');const a=m.sub(o,...UR);m.ring(m.at[a].x+D,m.at[a].y-20,[0,2,4])};
+q(HX,m=>{const r=ben(m,0,0);const n=m.sub(r[1],...UR,'N');const o=m.sub(n,...DR,'O');const a=m.sub(o,...UR);m.ring(m.at[a].x+D,m.at[a].y-20,[0,2,4]);const c=m.sub(n,...UP);m.ring(m.at[c].x,m.at[c].y-40)},'|N-ciclohexil-N,O-difenilhidroxilamina|N-ciclohexil-N,N-difenilhidroxilamina|N-ciclopentil-N,O-difenilhidroxilamina|O-ciclohexil-N,N-difenilhidroxilamina');
+// nitrilos
+const cn=(m,i,dx,dy)=>{const c=m.sub(i,dx,dy,'C');const n=m.sub(c,34,-20,'N');m.dbl(c,n,3)};
+q(NT_,m=>{const a=m.p(0,0,'H3C');cn(m,a,40,-22)},'|Etanonitrilo|Propanonitrilo|Metanonitrilo|Etanamida','|Cianuro de metilo|Cianuro de etilo|Cianuro de fenilo|Cianuro de isopropilo','|Acetonitrilo|Propionitrilo|Benzonitrilo|Isobutironitrilo');
+q(NT_,m=>{const v=m.path([0,40],[0,0]);cn(m,v[1],...UR)},'|Propanonitrilo|Etanonitrilo|Butanonitrilo|Propanamida','|Cianuro de etilo|Cianuro de metilo|Cianuro de propilo|Cianuro de isopropilo','|Propionitrilo|Acetonitrilo|Butironitrilo|Isobutironitrilo');
+q(NT_,m=>{const v=m.path([-D,-20],[0,0],[0,40]);cn(m,v[1],...UR)},'|2-metilpropanonitrilo|Butanonitrilo|2-metilbutanonitrilo|Propanonitrilo','|Cianuro de isopropilo|Cianuro de propilo|Cianuro de etilo|Cianuro de isobutilo','|Isobutironitrilo|Butironitrilo|Propionitrilo|Acetonitrilo');
+q(NT_,m=>{const v=ben(m,0,0);cn(m,v[1],...UR)},'|Cianuro de fenilo|Cianuro de ciclohexilo|Cianuro de bencilo|Cianuro de metilo','|Benzonitrilo|Ciclohexanocarbonitrilo|Fenilamina|Benzamida');
+q(NT_,m=>{const v=m.ring(0,0);cn(m,v[1],...UR)},'|Cianuro de ciclohexilo|Cianuro de fenilo|Cianuro de ciclopentilo|Cianuro de isopropilo','|Ciclohexanocarbonitrilo|Benzonitrilo|Ciclopentanocarbonitrilo|Ciclohexanocarboxamida');
+q(NT_,m=>{const v=m.path([-D,20],[0,0],[D,20],[R,0],[3*D,20,'CN']);m.sub(v[1],...UP,'CN');m.sub(v[2],...DN,'CN')},'|1,2,3-butanotricarbonitrilo|1,2,4-butanotricarbonitrilo|1,2,3-propanotricarbonitrilo|2,3,4-pentanotricarbonitrilo');
+// nitroderivados
+q(O,ch([0,0,'H3C'],[46,-24,'NO2']),'|Nitrometano|Nitroetano|Metanamida|1-nitropropano');
+q(O,ch([0,20],[D,0],[R,20],[3*D,0,'NO2']),'|1-nitropropano|2-nitropropano|1-nitrobutano|Nitroetano');
+q(O,m=>{const v=m.path([-D,20],[0,0],[D,20],[R,0,'NO2']);m.sub(v[1],...UP)},'|2-metil-1-nitropropano|2-metil-2-nitropropano|1-nitrobutano|3-metil-1-nitrobutano');
+q(O,m=>{const v=m.ring(0,0,K);m.sub(v[0],...UP,'NH2');m.sub(v[3],...DN,'NO2')},'|4-nitroanilina|2-nitroanilina|3-nitroanilina|4-nitrofenol','Con prefijo|p-nitroanilina|o-nitroanilina|m-nitroanilina|p-nitrofenol');
+q(O,m=>{const v=ben(m,0,0);m.sub(v[1],...UR,'NO2')},'|Nitrobenceno|Anilina|Nitrociclohexano|Benzonitrilo');
+// amidas
+const amida=(m,c,x)=>{dob(m,c);return m.sub(c,...DR,x)};
+q(AM,m=>{const v=m.path([0,20],[D,0]);amida(m,v[1],'NH2')},'|Etanamida|Propanamida|Metanamida|Etanamina','|Acetamida|Propionamida|Formamida|Benzamida');
+q(AM,m=>{const v=m.path([0,0],[D,20],[R,0]);amida(m,v[2],'NH2')},'|Propionamida|Acetamida|Butiramida|N-metilacetamida');
+q(AM,m=>{const v=m.path([0,0],[D,20],[R,0]);const n=amida(m,v[2],'N');H_(m,n);m.sub(n,...UR)},'|N-metilpropionamida|N-etilpropionamida|N-metilacetamida|N,N-dimetilpropionamida');
+q(AM,m=>{const v=ben(m,0,0);const c=m.sub(v[1],...UR);amida(m,c,'NH2')},'|Benzamida|Acetanilida|Fenilamina|Ciclohexanocarboxamida');
+q(AM,m=>{const v=m.path([0,20],[D,0]);const n=amida(m,v[1],'N');H_(m,n);m.sub(n,...UR)},'|N-metilacetamida|N-etilacetamida|N-metilpropionamida|N,N-dimetilacetamida');
+q(AM,m=>{const v=m.path([0,20],[D,0]);const n=amida(m,v[1],'N');m.sub(n,...DN);m.sub(n,...UR)},'|N,N-dimetilacetamida|N-metilacetamida|N,N-dietilacetamida|N,N-dimetilpropionamida');
+const anilida=(me)=>m=>{const v=m.path([0,20],[D,0]);const n=amida(m,v[1],'N');if(me)m.sub(n,...DN);else H_(m,n);const a=m.sub(n,...UR);m.ring(m.at[a].x+D,m.at[a].y-20,[0,2,4])};
+q(AM,anilida(true),'|N-fenil-N-metilacetamida|N-fenilacetamida|N-bencil-N-metilacetamida|N-fenil-N-metilbenzamida');
+q(AM,anilida(false),'|N-fenilacetamida|N-fenilbenzamida|N-metilacetamida|N-bencilacetamida','|Acetanilida|Benzanilida|Anilina|Benzamida');
+q(AM,m=>{const v=ben(m,0,0);const c=m.sub(v[1],...UR);const n=amida(m,c,'N');H_(m,n);const a=m.sub(n,...UR);m.ring(m.at[a].x+D,m.at[a].y-20,[0,2,4])},'|N-fenilbenzamida|N-fenilacetamida|Benzamida|Difenilamina','|Benzanilida|Acetanilida|Benzofenona|Anilina');
+q(AM,m=>{const v=m.ring(0,0);const c=m.sub(v[1],...UR);amida(m,c,'NH2')},'|Ciclopentanocarboxamida|Benzamida|Ciclobutanocarboxamida|Ciclopentanocarbonitrilo');
+q(AM,m=>{const v=pent(m,0,0,-36,[4,2]);const c=m.sub(v[0],...UR);amida(m,c,'NH2')},'|Ciclopentan-1,3-dien-1-carboxamida|Ciclopentan-2,4-dien-1-carboxamida|Ciclopentan-1-en-1-carboxamida|Ciclohexan-1,3-dien-1-carboxamida');
+// compuestos con azufre
+q(SU,ch([0,0],[D,20],[R,0,'SH']),'Tiol|Etanotiol|Metanotiol|Propanotiol|Etanol');
+q(SU,ch([0,0,'HOOC'],[D,20],[R,0,'SH']),'Tiol|Ácido 2-mercaptoetanoico|Ácido 2-hidroxietanoico|Ácido 3-mercaptopropanoico|Ácido 3-tioxopropanoico');
+q(SU,ch([0,0],[D,20],[R,0,'S'],[3*D,20],[4*D,0]),'Sulfuro|Sulfuro de dietilo|Sulfuro de dimetilo|Sulfuro de etilo y metilo|Dietil éter');
+q(SU,ch([0,0],[D,20],[R,0,'S'],[3*D,20],[4*D,0,'OH']),'Sulfuro|(etiltio)metanol|(metiltio)etanol|(etiltio)etanol|Etoximetanol');
+q(SU,ch([0,0],[D,20],[R,0,'CHS']),'Tioaldehído|Propanotial|Etanotial|Propanal|Propanotiol');
+q(SU,ch([0,0,'HOOC'],[D,20],[R,0,'CHS']),'Tioaldehído|Ácido 3-tioxopropanoico|Ácido 3-oxopropanoico|Ácido 2-tioxoetanoico|Ácido 2-mercaptoetanoico');
+q(SU,m=>{const v=m.path([0,0],[D,20],[R,0],[3*D,20]);dob(m,v[2],'S')},'Tiocetona|Butano-2-tiona|Propano-2-tiona|Butanotial|Butanona');
+q(SU,m=>{const v=m.path([0,0,'HOOC'],[D,20],[R,0],[3*D,20]);dob(m,v[2],'S')},'Tiocetona|Ácido 3-tioxobutanoico|Ácido 3-oxobutanoico|Ácido 2-tioxobutanoico|Ácido 3-mercaptobutanoico');
+// heterociclos con oxígeno y azufre
+const tri=(d)=>m=>{const a=m.p(0,-22),o=m.p(34,0,'O'),b=m.p(0,22);m.b(a,o);m.b(o,b);m.b(a,b,d?2:1,[14,0])};
+q(HO_,tri(true),'|Oxireno|Oxirano|Furano|Oxetano','Se forma|Oxa + ireno|Oxa + irano|Oxa + eto|Tia + ireno');
+q(HO_,tri(false),'|Oxirano|Oxireno|Oxolano|Oxano','Se forma|Oxa + irano|Oxa + ireno|Oxa + etano|Tia + irano');
+q(HO_,m=>{pent(m,0,0,-54,[1,3]);m.at[0].l='O'},'|Furano|Tetrahidrofurano|Pirrol|2H-pirano','Sistemático|Oxol|Oxolano|Azol|Oxino');
+q(HO_,m=>{pent(m,0,0,-54);m.at[0].l='O'},'|Tetrahidrofurano|Furano|Tetrahidropirano|Tetrahidrotiofeno','Sistemático|Oxolano|Oxol|Oxano|Tiolano');
+const pirano=(d)=>m=>{const v=m.ring(0,0,d);m.at[v[1]].l='O'};
+q(HO_,pirano([2,4]),'|2H-pirano|4H-pirano|Tetrahidropirano|Furano','Sistemático|Oxino|Oxano|Oxol|Azina');
+q(HO_,pirano([2,5]),'|4H-pirano|2H-pirano|Tetrahidropirano|Piridina','Sistemático|Oxino|Oxano|Oxolano|Azina');
+q(HO_,pirano([]),'|Tetrahidropirano|Tetrahidrofurano|2H-pirano|Piperidina','Sistemático|Oxano|Oxino|Oxolano|Oxirano');
+q(HO_,m=>{pent(m,0,0,-54);m.at[0].l='S'},'|Tetrahidrotiofeno|Tetrahidrofurano|Tiazol|Piperidina','Sistemático|Tiolano|Tiol|Oxolano|Oxano');
+
+/* orden del libro dentro de cada sección */
+datos.filter(x=>x.g==AA).forEach(x=>x.g=N);
+const agregados=new Set(datos.slice(ini));
+const sube=g=>{const nuevos=datos.filter(x=>agregados.has(x)&&x.g==g);nuevos.forEach(x=>datos.splice(datos.indexOf(x),1));datos.splice(datos.findIndex(x=>x.g==g),0,...nuevos)};
+[F,N,O].forEach(sube);
+const resaltar=new Set(['Etilenglicol','Glicerol o glicerina','Resorcinol','Hidroquinona','Propil vinil éter','Guayacol','Anisol','Formaldehído','Acetaldehído','Acrilaldehído','Acroleína','Gliceraldehído','Glioxal','Malonaldehído','Succinaldehído','Ácido fórmico','Ácido acético','Ácido metacrílico','Ácido acrílico','Ácido oxálico','Ácido malónico','Ácido succínico','Anhídrido acético','Vinilamina','Anilina','Alanina','Glicina','Valina','T.N.T.']);
+
+const temas={alcoholes:'Alcoholes',fenoles:'Fenoles',radicales:'Radicales y sales',eteres:'Éteres',aldehidos:'Aldehídos',cetonas:'Cetonas',acidos:'Ácidos carboxílicos',sales:'Sales de ácidos',esteres:'Ésteres',anhidridos:'Anhídridos',haluros:'Haluros de ácido',aminas:'Aminas',hidrazinas:'Hidrazinas',hidroxilaminas:'Hidroxilaminas',nitrilos:'Nitrilos o cianuros',nitro:'Nitroderivados',amidas:'Amidas',azufre:'Con azufre',oxigenados:'Heterociclos',heterociclos:'Heterociclos con N'};
+datos.forEach(x=>x.svg=svg(x.d));
+
+const $=id=>document.getElementById(id);
+const mezcla=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const nombres=x=>x.n.map(n=>`<span><b class="nom${resaltar.has(n[1])?' imp':''}">${n[1]}</b><span class="tipo">${n[0]}</span></span>`).join('')+(x.nota?`<span class="nota">${x.nota}</span>`:'');
+
+let ver_t='alcoholes';
+const tabla=(titulo,cab,filas)=>`<details><summary>${titulo}</summary><div class="tabla"><table><tr>${cab.map(c=>`<th>${c}</th>`).join('')}</tr>${filas.map(f=>`<tr>${f.split(' ').map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div></details>`;
+const tablas={
+oxigenados:tabla('Terminaciones (prefijos oxa-, tia-, aza-)',['Átomos','Máximo de dobles enlaces','Saturado'],['3 -ireno -irano','4 -eto -etano','5 -ol -olano','6 -ino -ano','7 -epino -epano','8 -ocino -ocano']),
+heterociclos:tabla('Terminaciones con nitrógeno',['Átomos','Máximo de dobles enlaces','Un doble enlace','Saturado'],['3 -irina - -iridina','4 -eto -etina -etidina','5 -ol -olina -olidina','6 -ina - -','7 -epina - -','8 -ocina - -'])};
+function mazos(azar){
+ $('mazos').innerHTML='';
+ for(const g in temas){
+  if(ver_t!='todo'&&ver_t!=g)continue;
+  let lista=datos.filter(x=>x.g==g);if(azar)lista=mezcla(lista);
+  const s=document.createElement('div');s.className='grupo '+g;
+  s.innerHTML=`<h2>${temas[g]} (${lista.length})</h2><div class="rejilla"></div>`;
+  lista.forEach(x=>{
+   const c=document.createElement('button');c.className='carta';c.setAttribute('aria-pressed','false');
+   c.innerHTML=`<span class="giro"><span class="cara">${x.svg}</span><span class="cara atras" aria-hidden="true">${nombres(x)}</span></span>`;
+   c.onclick=()=>voltear(c,!c.classList.contains('vuelta'));
+   s.lastChild.append(c);
+  });
+  if(tablas[g])s.children[0].insertAdjacentHTML('afterend',tablas[g]);
+  $('mazos').append(s);
+ }
+}
+function voltear(c,v){c.classList.toggle('vuelta',v);c.setAttribute('aria-pressed',v);
+ c.querySelector('.atras').setAttribute('aria-hidden',!v);c.querySelector('.cara').setAttribute('aria-hidden',v)}
+$('mezclar').onclick=()=>mazos(true);
+$('tapar').onclick=()=>document.querySelectorAll('.carta').forEach(c=>voltear(c,false));
+
+let tema='todo',cola=[],i=0,puntos=0,fallas=[];
+function empezar(lista){cola=mezcla(lista||datos.filter(x=>tema=='todo'||x.g==tema));i=0;puntos=0;fallas=[];pregunta()}
+function pregunta(){
+ const x=cola[i],n=x.n[Math.random()*x.n.length|0],p=$('panel');
+ p.innerHTML=`<h2>Pregunta ${i+1} de ${cola.length}</h2><div class="barra"><i style="width:${i/cola.length*100}%"></i></div>
+ <div class="dibujo">${x.svg}</div><p><b>¿Cuál es el nombre correcto de este compuesto?</b></p><div class="opciones"></div><p id="aviso" aria-live="polite"></p><div id="sig"></div>`;
+ const caja=p.querySelector('.opciones');
+ mezcla(n.slice(1)).forEach(op=>{
+  const b=document.createElement('button');b.textContent=op;
+  b.onclick=()=>{
+   const ok=op==n[1];
+   caja.querySelectorAll('button').forEach(o=>{o.disabled=true;if(o.textContent==n[1])o.classList.add('bien')});
+   if(ok)puntos++;else{b.classList.add('mal');fallas.push(x)}
+   $('aviso').textContent=(ok?'Correcto. ':'Incorrecto. La respuesta es '+n[1]+'. ')+(x.nota?x.nota+' ':'')+(x.n.length>1?'También se acepta: '+x.n.filter(k=>k!==n).map(k=>k[1]).join(', ')+'.':'');
+   const s=document.createElement('button');s.textContent=i+1<cola.length?'Siguiente':'Ver resultado';
+   s.onclick=()=>{i++;i<cola.length?pregunta():final()};$('sig').append(s);
+  };
+  caja.append(b);
+ });
+}
+function final(){
+ const p=$('panel');
+ p.innerHTML=`<h2>Resultado: ${puntos} de ${cola.length}</h2><p>${fallas.length?'Repasa estas antes del examen.':'Acertaste todas.'}</p>`+
+ fallas.map(x=>`<div class="falla"><div class="dibujo">${x.svg}</div>${nombres(x)}</div>`).join('')+'<div class="fila" id="acc"></div>';
+ const boton=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;$('acc').append(b)};
+ if(fallas.length){const f=fallas.slice();boton('Practicar las falladas',()=>empezar(f))}
+ boton('Empezar de nuevo',()=>empezar());
+}
+[['todo','Todo'],...Object.entries(temas)].forEach(([k,t])=>{
+ const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',k==tema);
+ b.onclick=()=>{tema=k;[...$('temas').children].forEach(o=>o.setAttribute('aria-pressed',o==b));empezar()};
+ $('temas').append(b);
+});
+function ver(s){$('flash').hidden=s;$('simu').hidden=!s;$('tabF').setAttribute('aria-pressed',!s);$('tabS').setAttribute('aria-pressed',s)}
+$('tabF').onclick=()=>ver(false);$('tabS').onclick=()=>ver(true);
+function chips(){
+ [['todo','Todo'],...Object.entries(temas)].forEach(([k,t])=>{
+  const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',k==ver_t);
+  b.onclick=()=>{ver_t=k;[...$('filtro').children].forEach(o=>o.setAttribute('aria-pressed',o==b));mazos()};
+  $('filtro').append(b);
+ });
+}
+chips();mazos();empezar();
+</script>
